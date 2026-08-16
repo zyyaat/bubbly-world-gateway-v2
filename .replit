@@ -1,17 +1,20 @@
+entrypoint = "artifacts/gateway/server.ts"
+run = "pnpm --filter gateway run dev"
+hidden = [".config", "node_modules", ".output", ".vite", ".git"]
 modules = ["nodejs-24"]
 
+[env]
+PORT = "3000"
+NODE_ENV = "development"
+
+[nix]
+channel = "stable-24_11"
+
 [deployment]
-router = "application"
+run = ["pnpm", "--filter", "gateway", "run", "start:replit"]
+build = ["pnpm", "--filter", "gateway", "run", "build:replit"]
 deploymentTarget = "autoscale"
+router = "application"
 
-[deployment.postBuild]
-args = ["pnpm", "store", "prune"]
-env = { "CI" = "true" }
-
-[workflows]
-runButton = "Project"
-
-[agent]
-stack = "PNPM_WORKSPACE"
-expertMode = true
-
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix", "package.json", "pnpm-workspace.yaml"]
